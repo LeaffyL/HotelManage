@@ -1,0 +1,26 @@
+import { createBrowserRouter } from 'react-router-dom';
+import Home from '../pages/client/Home.jsx';
+import List from '../pages/client/List.jsx';
+import Login from '../pages/client/Login.jsx';
+import Detail from '../pages/client/Detail.jsx';
+import HotelBoard from '../pages/admin/HotelBoard.jsx';
+import HotelEdit from '../pages/admin/HotelEdit.jsx';
+import App from '../App.jsx';
+
+const Router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "login", element: <Login /> },
+      { path: "List", element: <List /> },
+      { path: "Detail", element: <Detail /> },
+      { path: "HotelBoard", element: <HotelBoard /> },
+      { path: "HotelEdit", element: <HotelEdit /> },
+      { path: "*", element: <Home />}
+    ]
+  }
+]);
+
+export default Router;
