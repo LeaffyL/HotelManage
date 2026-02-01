@@ -5,11 +5,15 @@ import dayjs from 'dayjs';
 
 const { RangePicker } = AntDatePicker;
 
-function HotelDatePicker() {
+function HotelDatePicker({passDate}) {
   const [nights, setNights] = useState(0);
-
   const onDateChange = (values) => {
     if (values && values[0] && values[1]) {
+      const dateStrings = [
+      values[0].format('YYYY-MM-DD'), 
+      values[1].format('YYYY-MM-DD')
+    ];
+      passDate(dateStrings);
       const period = values[1].diff(values[0], 'day');
       setNights(period);
     } else {

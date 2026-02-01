@@ -1,6 +1,6 @@
 //酒店信息的录入，编辑
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate} from "react-router-dom";
 import { Tag, Button, Card, Space, Input, Select } from "antd";
 import { SearchOutlined, AimOutlined } from "@ant-design/icons";
 import { useState } from "react";
@@ -19,17 +19,26 @@ const Tags = [
   "上海虹桥国际机场",
 ];
 function HotelBoard() {
+  const navigate = useNavigate();
   const [selectedTag, setSelectedTag] = useState("国内");
   const [address, setAddress] = useState([]);
   const [lbh, setLbh] = useState(""); //位置酒店品牌的查询输入
   const [price, setPrice] = useState(""); //价格的查询参数输入
   const [quickTags, setQuickTags] = useState([]); //快捷标签
-
+  const [startAndEnd, setDates] = useState({});
   const lbhChange = (e) => setLbh(e.target.value);
 
   const priceChange = (e) => setPrice(e.target.value);
 
   const recieveAddress = (data) => setAddress(data);
+
+  const passDate = (values) =>{
+        setDates({
+        start: values[0],
+        end: values[1]
+      })
+      console.log("传递成功")
+  }
 
   const handleQuickTags = (tag, checked) => {
     const updatedQuickTags = checked
@@ -114,7 +123,7 @@ function HotelBoard() {
             {/* 日期选择的div */}
 
         <div className="w-full">
-          <HotelDatePicker />
+          <HotelDatePicker passDate={passDate}/>
         </div>
 
             {/* 价格和星际筛选的div */}
@@ -134,9 +143,7 @@ function HotelBoard() {
             className="w-35"
             style={{ height: "40px" }}
             options={[
-              { value: "3", label: "三星级/舒适" },
-              { value: "4", label: "四星级/高档" },
-              { value: "5", label: "五星级/豪华" },
+                 
             ]}
           />
         </div>
@@ -167,11 +174,16 @@ function HotelBoard() {
           block
           className="h-12 text-lg font-bold rounded-lg mt-2"
           onClick={() =>
-            console.log("最终提交数据:", {
+            {
+              console.log("最终提交数据:", {
               selectedTag,
               address,
-              input_content_1,
+              lbh,
+              price,
+              quickTags
             })
+            navigate("/HotelList", {state:{selectedTag: selectedTag, address: address, loctionBrandHotel: lbh, quickTags: quickTags,startAndEnd: startAndEnd}});
+          }
           }
         >
           立即搜索
