@@ -8,7 +8,7 @@ import AddrssSelect from "../../components/addressSelect";
 import HotelDatePicker from "../../components/datepicker";
 
 const { CheckableTag } = Tag;
-const categories = ["国内", "海外", "钟点房", "民宿"]
+const categories = ["国内", "海外", "钟点房", "民宿"];
 const Tags = [
   "免费取消",
   "含早餐",
@@ -39,7 +39,23 @@ function HotelBoard() {
   };
 
   return (
+    //整个容器的div
     <div className="flex flex-col items-center py-8 bg-gray-50 min-h-screen">
+
+    {/* //开头的标题一行   */}
+      <div className="w-150 bg-white p-6 rounded-2xl shadow-xl flex flex-col gap-5">
+        <Card>
+          <div className="flex justify-between items-center w-full">
+            <h1 className="m-0 text-lg font-bold">易宿酒店预订</h1>
+            <Link to="/login" title="以商户或审核员身份登录">
+              登录
+            </Link>
+          </div>
+        </Card>
+      </div>
+
+      {/* 包裹了图片的div */}
+
       <div className="mb-6">
         <Link to="Details/">
           <img
@@ -50,7 +66,12 @@ function HotelBoard() {
         </Link>
       </div>
 
+    {/* 图片下面的一整个部分的<div> */}
+
       <div className="w-150 bg-white p-6 rounded-2xl shadow-xl flex flex-col gap-5">
+
+      {/* 国内海外这一类标签的div */}
+
         <div className="border-b pb-3">
           <Space size={16}>
             {categories.map((tag) => (
@@ -65,6 +86,8 @@ function HotelBoard() {
             ))}
           </Space>
         </div>
+
+            {/* 地址搜索栏定位的div */}
 
         <div className="flex items-center gap-3">
           <div className="w-35">
@@ -88,9 +111,13 @@ function HotelBoard() {
           </div>
         </div>
 
+            {/* 日期选择的div */}
+
         <div className="w-full">
           <HotelDatePicker />
         </div>
+
+            {/* 价格和星际筛选的div */}
 
         <div className="flex items-center gap-2 w-full">
           <Input
@@ -114,6 +141,8 @@ function HotelBoard() {
           />
         </div>
 
+            {/* 最下面一行的快捷标签 */}
+
         <div className="flex flex-wrap gap-2 py-3 border-t mt-2">
           <div className="text-gray-400 text-sm w-full mb-1">快捷筛选：</div>
           <Space size={[0, 8]} wrap>
@@ -129,6 +158,8 @@ function HotelBoard() {
             ))}
           </Space>
         </div>
+
+            {/* 查询按钮 */}
 
         <Button
           type="primary"
