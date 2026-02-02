@@ -26,6 +26,7 @@ import {
   EnvironmentOutlined,
   ArrowLeftOutlined,
 } from "@ant-design/icons";
+import HotelCard from "../../components/HotelCard";
 
 const Tags = [
   "免费取消",
@@ -74,7 +75,7 @@ const generateHotels = (page, pageSize = 10) => {
       collectCount: Math.floor(Math.random() * 5000) + 1000,
       price: Math.floor(Math.random() * 1000) + 800,
       discount: id % 3 === 0 ? "连住2晚8折" : "限时立减￥100",
-      image: `https://picsum.photos/400/300?random=${id}`,
+      image: `https://picsum.photos/100/300?random=${id}`,
     };
   });
 };
@@ -83,13 +84,13 @@ function HotelList() {
   const navigate = useNavigate();
   const searchPara = useLocation();
   const [tags, setTags] = useState([]);
-  const [laoding, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const [page, setPage] = useState(1);
   const [hasmore, setHasmore] = useState(true);
 
   const loadHotelData = () => {
-    if (laoding) return;
+    if (loading) return;
     setLoading(true);
     setTimeout(() => {
       const newData = generateHotels(page);
@@ -244,27 +245,22 @@ function HotelList() {
         </div>
       </Flex>
 
+      {/* 列表项 */}
+
       <div
         id="scrollableDiv"
         style={{ flex: "1", overflow: "auto", padding: "0 12px" }}
       >
         <InfiniteScroll
           dataLength={data.length}
-          hasmore={hasmore}
+          hasMore={hasmore}
           next={loadHotelData}
           loader={<Skeleton active avatar paragraph={{ rows: 2 }} />}
-          endMessage={<Divider plain> 再划也不会有了 </Divider>}
           scrollableTarget="scrollableDiv"
         >
           <Flex vertical gap="middle">
             {data.map((item) => (
-              <div
-                key={item.id}
-                className="mb-4 p-4 border rounded-lg bg-white shadow-sm"
-              >
-                <h3 className="font-bold">{item.name}</h3>
-                <p className="text-blue-500">￥{item.price}</p>
-              </div>
+              <HotelCard key={item.id} item={item} />
             ))}
           </Flex>
         </InfiniteScroll>
