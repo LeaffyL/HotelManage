@@ -1,3 +1,5 @@
+import HotelDetail from "./HotelDetail";
+
 function HotelCard({ item }) {
   return (
     <div className="flex m-2 p-3 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">

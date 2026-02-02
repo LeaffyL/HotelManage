@@ -40,21 +40,9 @@ const Tags = [
 
 const generateHotels = (page, pageSize = 10) => {
   const startId = (page - 1) * pageSize;
-  const tagPool = [
-    "近地铁",
-    "网红打卡",
-    "免费停车场",
-    "江景房",
-    "含早餐",
-    "健身房",
-    "行政酒廊",
-  ];
-  const locationPool = [
-    "黄浦区 | 外滩核心区",
-    "静安区 | 南京西路",
-    "浦东新区 | 陆家嘴",
-    "徐汇区 | 徐家汇",
-  ];
+
+  const tagPool = ["近地铁", "网红打卡", "免费停车场", "江景房", "含早餐", "健身房", "行政酒廊"];
+  const locationPool = ["黄浦区 | 外滩核心区", "静安区 | 南京西路", "浦东新区 | 陆家嘴", "徐汇区 | 徐家汇"];
   const ratingPool = ["超棒", "很好", "极佳", "完美"];
 
   return Array.from({ length: pageSize }, (_, index) => {
@@ -66,16 +54,47 @@ const generateHotels = (page, pageSize = 10) => {
       name: `上海${["半岛", "香格里拉", "喜来登", "安缦", "璞丽"][id % 5]}尊享酒店`,
       star: 5,
       location: locationPool[id % locationPool.length],
-      tags: tagPool
-        .sort(() => 0.5 - Math.random())
-        .slice(0, Math.floor(Math.random() * 3) + 2),
+      tags: tagPool.sort(() => 0.5 - Math.random()).slice(0, Math.floor(Math.random() * 3) + 2),
       rating: ratingPool[Math.floor(Math.random() * ratingPool.length)],
       score: parseFloat(randomScore),
       commentCount: Math.floor(Math.random() * 2000) + 500,
       collectCount: Math.floor(Math.random() * 5000) + 1000,
       price: Math.floor(Math.random() * 1000) + 800,
       discount: id % 3 === 0 ? "连住2晚8折" : "限时立减￥100",
-      image: `https://picsum.photos/100/300?random=${id}`,
+      image: `https://picsum.photos/400/300?random=${id}`,
+     
+      album: Array.from({ length: 5 }, (_, i) => `https://picsum.photos/600/400?random=${id}-${i}`),
+
+      rankInfo: `上海美景酒店榜 No.${id % 20 + 1}`,
+
+      facilities: [
+        { icon: "ApartmentOutlined", label: "2020年开业" },
+        { icon: "ShopOutlined", label: "新中式风" },
+        { icon: "CarOutlined", label: "免费停车场" },
+        { icon: "CoffeeOutlined", label: "含早餐" }
+      ],
+
+      address: `浦东新区浦明路${id * 10}号`,
+      distanceInfo: `距塘桥地铁站步行约${(Math.random() * 2).toFixed(1)}公里`,
+
+      bestComment: "“中式风格装修，舒适安逸，服务态度非常好”",
+
+      roomTypes: [
+        {
+          name: "经典双床房",
+          specs: "2张1.2米单人床 | 40m² | 2人入住",
+          floor: "5-15层",
+          price: Math.floor(Math.random() * 200) + 900,
+          img: `https://picsum.photos/200/200?random=room1-${id}`
+        },
+        {
+          name: "行政大床房",
+          specs: "1张1.8米大床 | 55m² | 2人入住",
+          floor: "16-25层",
+          price: Math.floor(Math.random() * 300) + 1200,
+          img: `https://picsum.photos/200/200?random=room2-${id}`
+        }
+      ]
     };
   });
 };
@@ -260,7 +279,22 @@ function HotelList() {
         >
           <Flex vertical gap="middle">
             {data.map((item) => (
-              <HotelCard key={item.id} item={item} />
+              <Link
+                key={item.id}
+                to="/HotelDetail"
+                state={{
+                  hotelInfo: item,
+                  checkTime: startAndEnd
+                }}
+                style={{
+                  textDecoration: "none",
+                  color: "inherit",
+                  display: "block",
+                  width: "100%",
+                }}
+              >
+                <HotelCard item={item} />
+              </Link>
             ))}
           </Flex>
         </InfiniteScroll>
