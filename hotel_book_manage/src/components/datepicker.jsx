@@ -39,7 +39,7 @@ function HotelDatePicker({passDate,placeholder}) {
         placeholder={[placeholder?.start || '入住日期',placeholder.end ||  '离店日期']}
         className="hover:bg-gray-50 transition-colors"
         style={{ 
-          width: '320px', 
+          flex: 1, 
           border: 'none',
           paddingLeft: '8px'
         }}
