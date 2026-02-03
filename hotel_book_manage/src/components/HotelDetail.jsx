@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { useState } from "react";
 
 import {
   SearchOutlined,
@@ -18,19 +19,21 @@ import {
   Divider,
   Skeleton,
 } from "antd";
+import CheckableTag from "antd/es/tag/CheckableTag";
 
 function HotelDetail({}) {
   const location = useLocation();
   const { hotelInfo, checkTime } = location.state;
+  const [tagOfDetail, setTags] = useState([]);
+
   const mapButton = () => {
     console.log("还没写,点了也没用");
   };
   return (
     <div
       id="scrollableDiv"
-      style={{ flex: "1", overflow: "auto", position: "relative"}}
+      style={{ flex: "1", overflow: "auto", position: "relative" }}
     >
-
       <div className="sticky top-0 z-50 flex items-center justify-between px-2 py-1 bg-white/70 backdrop-blur-md border-b border-gray-100">
         {/* 箭头和标题 */}
         <div className="flex items-center flex-1 min-w-0">
@@ -63,9 +66,25 @@ function HotelDetail({}) {
         </div>
       </div>
 
-      
-      <div>
-        左下角是“封面/精选/位置/相册”，整个块里是对应的内容，或图片或视频
+      <div className="relative flex justify-center w-full">
+        <img className="mx-auto" src={hotelInfo.image} />
+        <div className="absolute bottom-6 left-4 flex gap-2">
+          {hotelInfo.tags.map((tag) => (
+            <CheckableTag
+              key={tag}
+              checked={tagOfDetail.includes(tag)}
+              onChange={(checked) => {
+                const updedateTags = checked
+                  ? [...tagOfDetail, tag]
+                  : tagOfDetail.filter((t) => t !== tag);
+                setTags([...updedateTags]);
+              }}
+              className={`border ${tagOfDetail.includes(tag) ? "" : "border-gray-200"} rounded-md px-3 py-1 transition-all`}
+            >
+              {tag}
+            </CheckableTag>
+          ))}
+        </div>
       </div>
       <div>
         {/* 整个下面的内容 */}
