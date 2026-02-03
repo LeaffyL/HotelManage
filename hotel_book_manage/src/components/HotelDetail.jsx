@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import HotelDatePicker from "./datepicker";
+import RoomDetailDrawer from "./RoomDetailDrawer";
 
 import * as Icons from "@ant-design/icons";
 const IconMap = {
@@ -23,6 +24,7 @@ import {
   Skeleton,
 } from "antd";
 import CheckableTag from "antd/es/tag/CheckableTag";
+import { jsx } from "react/jsx-runtime";
 
 function HotelDetail({}) {
   const location = useLocation();
@@ -33,7 +35,17 @@ function HotelDetail({}) {
   const viewRoomDetail = () => {};
   const viewHotelTel = () => {};
   const viewRoomTypes = () => {};
-  const collectHotel = () => {};
+  const collectHotel = () => {}; //目前还没写
+
+  const [roomDetailDrawerVisible, setRoomDetailDrawerVisible] = useState(false);
+  const [roomDetailDrawerData, setRoomDetailData] = useState({});
+  const openRoomDetailDrawer = (data) => {
+    setRoomDetailData(data);
+    setRoomDetailDrawerVisible(true);
+  };
+  const closeRoomDetailDrawer = () => {
+    setRoomDetailDrawerVisible(false);
+  };
 
   const mapButton = () => {
     console.log("还没写,点了也没用");
@@ -216,17 +228,14 @@ function HotelDetail({}) {
         </div>
 
         <div className="bg-white px-4 py-3 shadow-[0_4px_12px_-2px_rgba(0,0,0,0.05)]">
-
-
-              {/* 日期 */}
-              <div className="flex items-center rounded-xl p-1 transition-colors active:bg-gray-100 overflow-hidden">
-                <HotelDatePicker
-                  passDate={passDate}
-                  placeholder={checkTime}
-                  className="w-full bg-transparent border-none p-0 font-bold text-gray-800"
-                />
-              </div>
-          
+          {/* 日期 */}
+          <div className="flex items-center rounded-xl p-1 transition-colors active:bg-gray-100 overflow-hidden">
+            <HotelDatePicker
+              passDate={passDate}
+              placeholder={checkTime}
+              className="w-full bg-transparent border-none p-0 font-bold text-gray-800"
+            />
+          </div>
 
           {/* tag */}
           <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -288,7 +297,7 @@ function HotelDetail({}) {
                 <div className="flex flex-col items-center pl-3 border-l border-gray-100">
                   <Button
                     type="text"
-                    onClick={() => viewRoomDetail(item)}
+                    onClick={() => openRoomDetailDrawer(item)}
                     className="h-auto flex flex-col items-center p-0 hover:bg-transparent"
                   >
                     <Icons.ArrowUpOutlined className="text-blue-500 text-base" />
@@ -348,6 +357,11 @@ function HotelDetail({}) {
           </div>
         </div>
       </div>
+      <RoomDetailDrawer
+        visible={roomDetailDrawerVisible}
+        onClose={() => closeRoomDetailDrawer()}
+        data={roomDetailDrawerData}
+      />
     </div>
   );
 }
