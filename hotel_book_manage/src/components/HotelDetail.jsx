@@ -29,17 +29,23 @@ function HotelDetail({}) {
   const { hotelInfo, checkTime } = location.state;
   const [tagOfDetail1, setTags1] = useState([]);
   const [tagOfDetail2, setTags2] = useState([]);
-  const passDate = () => {};
+  const passDate = () => {}; //充当占位的作用
+  const viewRoomDetail = () => {};
+  const viewHotelTel = () => {};
+  const viewRoomTypes = () => {};
+  const collectHotel = () => {};
+
   const mapButton = () => {
     console.log("还没写,点了也没用");
   };
   return (
     <div
       id="scrollableDiv"
-      style={{ flex: "1", overflow: "auto", position: "relative" }}
+      className="overflow-visible min-h-screen"
+
     >
       <div className="sticky top-0 z-50 flex items-center justify-between px-2 py-1 bg-white/70 backdrop-blur-md border-b border-gray-100">
-        {/* 箭头和标题 */}
+        {/* 顶部的header */}
         <div className="flex items-center flex-1 min-w-0">
           <Button
             type="text"
@@ -199,10 +205,13 @@ function HotelDetail({}) {
         </div>
 
         <div>
+          {/* 时间 */}
           <HotelDatePicker
             passDate={passDate} /*这里的passDate用来占位*/
             placeholder={checkTime}
           />
+
+          {/* 标签 */}
           <div className="flex justify-start">
             {hotelInfo.tags.map((tag) => (
               <CheckableTag
@@ -220,12 +229,96 @@ function HotelDetail({}) {
             ))}
           </div>
         </div>
-        <div>
-          展示一个经典房型，一个图片加上描述，右边的箭头点击弹出具体的购买事项
+        <div className="flex flex-col gap-3 p-2">
+          {hotelInfo.roomTypes.map((item) => {
+            return (
+              <div
+                key={item.name}
+                className="flex bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 p-3 items-center gap-3"
+              >
+                {/* 左侧图片 */}
+                <div className="w-20 h-20 shrink-0">
+                  <img
+                    src={item.img}
+                    className="w-full h-full object-cover rounded-lg"
+                    alt={item.name}
+                  />
+                </div>
+
+                {/* 中间文本 */}
+                <div className="flex flex-col flex-1 min-w-0">
+                  <span className="text-sm font-bold text-gray-800 truncate flex justify-start">
+                    {item.name}
+                  </span>
+                  <span className="text-xs text-gray-500 mt-1 line-clamp-2 flex justify-start">
+                    {item.specs}
+                  </span>
+                </div>
+
+                {/* 右侧按钮 */}
+                <div className="flex flex-col items-center pl-3 border-l border-gray-100">
+                  <Button
+                    type="text"
+                    onClick={() => viewRoomDetail(item)}
+                    className="h-auto flex flex-col items-center p-0 hover:bg-transparent"
+                  >
+                    <Icons.ArrowUpOutlined className="text-blue-500 text-base" />
+                    <span className="text-[10px] text-blue-500 mt-1">详情</span>
+                  </Button>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        <div>
-          最下面是固定的一栏，显示价格和查看房型按钮，点击展开抽屉，左边有一个问酒店的图标，点击弹出显示联系方法的抽屉
+
+        {/* 价格和按钮 */}
+        <div className="sticky bottom-0 z-50 flex items-center justify-between px-2 py-1 bg-white/70 backdrop-blur-md border-b border-gray-100">
+          {/* 咨询/收藏 */}
+          <div className="flex gap-4">
+            <Button
+              type="text"
+              onClick={viewHotelTel}
+              className="h-auto p-0 flex flex-col items-center hover:bg-transparent"
+            >
+              <Icons.MessageOutlined className="text-xl text-gray-700" />
+              <span className="text-[10px] text-gray-500 mt-0.5">问酒店</span>
+            </Button>
+
+            <Button
+              type="text"
+              className="h-auto p-0 flex flex-col items-center hover:bg-transparent"
+
+            >
+              <Icons.StarOutlined className="text-xl text-gray-700" />
+              <span className="text-[10px] text-gray-500 mt-0.5">收藏</span>
+            </Button>
+          </div>
+
+          {/* 价格和动作 */}
+          <div className="flex items-center gap-4">
+            {/* 价格 */}
+            <div className="flex flex-col items-end">
+              <div className="text-orange-600">
+                <span className="text-xs font-bold">¥</span>
+                <span className="text-2xl font-bold">{hotelInfo.price}</span>
+                <span className="text-xs text-gray-400 ml-0.5 font-normal">
+                  起
+                </span>
+              </div>
+            </div>
+
+            {/* 按钮 */}
+            <Button
+              type="primary"
+              danger
+              size="large"
+              onClick={viewRoomTypes}
+              className="rounded-full px-8 font-bold h-11 shadow-lg shadow-orange-200"
+            >
+              查看房型
+            </Button>
+          </div>
         </div>
       </div>
     </div>

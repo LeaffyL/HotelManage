@@ -81,6 +81,7 @@ const generateHotels = (page, pageSize = 10) => {
 
       roomTypes: [
         {
+          id:1,
           name: "经典双床房",
           specs: "2张1.2米单人床 | 40m² | 2人入住",
           floor: "5-15层",
@@ -88,6 +89,7 @@ const generateHotels = (page, pageSize = 10) => {
           img: `https://picsum.photos/200/200?random=room1-${id}`
         },
         {
+          id:2,
           name: "行政大床房",
           specs: "1张1.8米大床 | 55m² | 2人入住",
           floor: "16-25层",
