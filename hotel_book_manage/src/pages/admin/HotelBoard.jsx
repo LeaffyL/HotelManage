@@ -124,7 +124,7 @@ function HotelBoard() {
             {/* 日期选择的div */}
 
         <div className="w-full">
-          <HotelDatePicker passDate={passDate}/>
+          <HotelDatePicker passDate={passDate} placeholder={{}}/>
         </div>
 
             {/* 价格和星际筛选的div */}

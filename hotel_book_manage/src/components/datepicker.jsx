@@ -5,7 +5,7 @@ import dayjs from 'dayjs';
 
 const { RangePicker } = AntDatePicker;
 
-function HotelDatePicker({passDate}) {
+function HotelDatePicker({passDate,placeholder}) {
   const [nights, setNights] = useState(0);
   const onDateChange = (values) => {
     if (values && values[0] && values[1]) {
@@ -36,7 +36,7 @@ function HotelDatePicker({passDate}) {
         variant="unstyled"
         disabledDate={disabledDate}
         onChange={onDateChange}
-        placeholder={['入住日期', '离店日期']}
+        placeholder={[placeholder?.start || '入住日期',placeholder.end ||  '离店日期']}
         className="hover:bg-gray-50 transition-colors"
         style={{ 
           width: '320px', 
