@@ -1,7 +1,8 @@
 import { useLocation } from "react-router-dom";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import HotelDatePicker from "./datepicker";
 import RoomDetailDrawer from "./RoomDetailDrawer";
+import HotelTelDrawer from "./HotelTel";
 
 import * as Icons from "@ant-design/icons";
 const IconMap = {
@@ -32,10 +33,9 @@ function HotelDetail({}) {
   const [tagOfDetail1, setTags1] = useState([]);
   const [tagOfDetail2, setTags2] = useState([]);
   const passDate = () => {}; //充当占位的作用
-  const viewRoomDetail = () => {};
-  const viewHotelTel = () => {};
-  const viewRoomTypes = () => {};
-  const collectHotel = () => {}; //目前还没写
+
+
+  const collectHotel = () => {console.log("还没写")}; //目前还没写
 
   const [roomDetailDrawerVisible, setRoomDetailDrawerVisible] = useState(false);
   const [roomDetailDrawerData, setRoomDetailData] = useState({});
@@ -46,6 +46,26 @@ function HotelDetail({}) {
   const closeRoomDetailDrawer = () => {
     setRoomDetailDrawerVisible(false);
   };
+
+  const [hotelTelDrawerData,setHotelTelDrawerData] = useState(null);
+  const [hotelTelDrawerVisible, setHotelTelDrawerVisible] = useState(false);
+  const openHotelTelDrawer = (data) => {
+    setHotelTelDrawerData(data);
+    setHotelTelDrawerVisible(true);
+  }
+  const closeHotelTelDrawer = () => {
+    setHotelTelDrawerVisible(false);
+  } 
+
+  const typesListRef = useRef(null)
+  const scrollToTypes = () => {
+      if(typesListRef.current){
+        typesListRef.current.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+      }
+  }
 
   const mapButton = () => {
     console.log("还没写,点了也没用");
@@ -267,7 +287,7 @@ function HotelDetail({}) {
           </div>
         </div>
         {/* 房型 */}
-        <div className="flex flex-col gap-3 p-2">
+        <div ref={typesListRef} className="flex flex-col gap-3 p-2">
           {hotelInfo.roomTypes.map((item) => {
             return (
               <div
@@ -315,7 +335,7 @@ function HotelDetail({}) {
           <div className="flex gap-4">
             <Button
               type="text"
-              onClick={viewHotelTel}
+              onClick={openHotelTelDrawer}
               className="h-auto p-0 flex flex-col items-center hover:bg-transparent"
             >
               <Icons.MessageOutlined className="text-xl text-gray-700" />
@@ -325,6 +345,7 @@ function HotelDetail({}) {
             <Button
               type="text"
               className="h-auto p-0 flex flex-col items-center hover:bg-transparent"
+              onClick={collectHotel}
             >
               <Icons.StarOutlined className="text-xl text-gray-700" />
               <span className="text-[10px] text-gray-500 mt-0.5">收藏</span>
@@ -349,7 +370,7 @@ function HotelDetail({}) {
               type="primary"
               danger
               size="large"
-              onClick={viewRoomTypes}
+              onClick={scrollToTypes}
               className="rounded-full px-8 font-bold h-11 shadow-lg shadow-orange-200"
             >
               查看房型
@@ -361,6 +382,11 @@ function HotelDetail({}) {
         visible={roomDetailDrawerVisible}
         onClose={() => closeRoomDetailDrawer()}
         data={roomDetailDrawerData}
+      />
+      <HotelTelDrawer 
+        visible={hotelTelDrawerVisible}
+        onClose={() => closeHotelTelDrawer()}
+        data={hotelTelDrawerData}
       />
     </div>
   );
