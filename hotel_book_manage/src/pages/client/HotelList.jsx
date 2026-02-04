@@ -110,6 +110,8 @@ function HotelList() {
   const [page, setPage] = useState(1);
   const [hasmore, setHasmore] = useState(true);
 
+  const routeState = searchPara.state || {};
+
   const loadHotelData = () => {
     if (loading) return;
     setLoading(true);
@@ -127,20 +129,21 @@ function HotelList() {
   useEffect(() => {
     loadHotelData();
   }, []);
-  //   目前这些查询参数还不知道该怎么用，不太明白明明可以在列表页添加查询参数，为什么还要用查询页的参数
+  // 搜索/查询参数（若从路由传入则使用路由值）
   const {
-    startAndEnd,
+    startAndEnd = { start: '', end: '' },
     selectedTag,
     address,
     loctionBrandHotel,
     quickTags,
     price,
-  } = searchPara.state || {};
+  } = routeState || {};
+
   const nights =
-    startAndEnd.start && startAndEnd.end
+    startAndEnd && startAndEnd.start && startAndEnd.end
       ? dayjs(startAndEnd.end).diff(dayjs(startAndEnd.start), "day")
       : 0;
-  const [lbh, setLbh] = useState("");
+  const [lbh, setLbh] = useState(address || "");
   const lbhChange = (e) => setLbh(e.target.value);
   return (
     <div
@@ -151,6 +154,19 @@ function HotelList() {
         overflow: "hidden",
       }}
     >
+      {/* 搜索摘要（来自 Home 提交的查询条件） */}
+      {(address || (startAndEnd && startAndEnd.start)) && (
+        <div style={{ padding: '8px 12px' }}>
+          <Text>
+            搜索：{address || ''} {" "}
+            {routeState && routeState.startAndEnd && routeState.startAndEnd.start ? `，日期：${routeState.startAndEnd.start} 至 ${routeState.startAndEnd.end}` : ''}
+            {routeState && routeState.name ? `，关键字：${routeState.name}` : ''}
+            {routeState && routeState.price ? `，预算：${routeState.price}` : ''}
+          </Text>
+        </div>
+      )}
+      {/* 移动端搜索头已迁移到首页(Home)，此处不再渲染相关控件 */}
+
       {/* 最上面的一栏 */}
       <Flex align="center" gap="middle" style={{ marginBottom: 20 }}>
         {/* 返回按钮 */}

@@ -1,101 +1,62 @@
-import {
-  Button,
-  Card,
-  Space,
-  Input,
-  Select,
-  InputNumber,
-  Typography,
-  Flex,
-} from "antd";
-import { UserOutlined, LockOutlined, PhoneOutlined } from "@ant-design/icons";
-import { useState } from "react";
+import React from 'react';
+import { Form, Input, Button, message, Card, Typography } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 function Login() {
-  const [userName, setUserName] = useState("");
-  const [userTel, setUserTel] = useState(null);
-  const [password, setPassword] = useState("");
-  const [role, setRole] = useState(null);
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const onFinish = (values) => {
+    const res = login(values.username, values.password);
+    if (res.success) {
+      message.success('登录成功');
+      const role = res.user?.role;
+      if (role === 'merchant') navigate('/merchant/manage');
+      else if (role === 'admin') navigate('/admin/review');
+      else navigate('/');
+    } else {
+      message.error(res.error || '登录失败');
+    }
+  };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      {/* 整个卡片 */}
+    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 60 }}>
+      <Card style={{ width: 420 }} title="用户登录">
+        <Form name="login" onFinish={onFinish} layout="vertical">
+          <Form.Item
+            label="用户名"
+            name="username"
+            rules={[{ required: true, message: '请输入用户名' }]}
+          >
+            <Input />
+          </Form.Item>
 
-      <Card className="w-100 shadow-2xl rounded-2xl">
-        {/* 最上面的标题 */}
+          <Form.Item
+            label="密码"
+            name="password"
+            rules={[{ required: true, message: '请输入密码' }]}
+          >
+            <Input.Password />
+          </Form.Item>
 
-        <div className="text-center mb-6">
-          <Title level={3}>易宿管理系统</Title>
-          <Text type="secondary">请使用商户或审核员账号登录</Text>
-        </div>
-
-        {/* 三行输入框和select */}
-
-        <Space size="large" className="w-full">
-          <Flex vertical gap="middle">
-            {/* 用户名 */}
-            <Input
-              size="large"
-              placeholder="请输入用户名"
-              prefix={<UserOutlined className="text-gray-400" />}
-              onChange={(e) => setUserName(e.target.value)}
-            />
-
-            {/* Tel */}
-            <InputNumber
-              size="large"
-              placeholder="请输入手机号"
-              style={{ width: '100%' }}
-              prefix={<PhoneOutlined className="text-gray-400" />}
-              controls={false}
-              onChange={(val) => setUserTel(val)}
-            />
-
-            {/* 密码 */}
-            <Input.Password
-              size="large"
-              placeholder="请输入密码"
-              prefix={<LockOutlined className="text-gray-400" />}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-
-            {/* 角色选择 */}
-            <Select
-              size="large"
-              className="w-full"
-              placeholder="选择登录身份"
-              onChange={(val) => setRole(val)}
-              options={[
-                { value: "merchant", label: "商户中心" },
-                { value: "admin", label: "审核员后台" },
-              ]}
-            />
-
-            {/* 登录/注册按钮 */}
-
-            <Button
-              type="primary"
-              size="large"
-              block
-              className="h-12 font-bold"
-              onClick={() =>
-                console.log("登录信息：", { userName, userTel, password, role })
-              }
-            >
-                登录
+          <Form.Item>
+            <Button type="primary" htmlType="submit" block>
+              登录
             </Button>
+          </Form.Item>
 
-            {/* 最下面的提示语 */}
-
-            <div className="text-center">
-              <Text type="warning" className="text-xs">
-                * 若为首次登录，系统将为您自动创建账号
-              </Text>
-            </div>
-          </Flex>
-        </Space>
+          <Form.Item>
+            <Button type="link" onClick={() => navigate('/register')}>
+              去注册
+            </Button>
+          </Form.Item>
+        </Form>
+        <div style={{ textAlign: 'center', marginTop: 8 }}>
+          <Text type="secondary">登录后系统将根据账号自动识别角色（商户/管理员）</Text>
+        </div>
       </Card>
     </div>
   );
