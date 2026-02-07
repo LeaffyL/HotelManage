@@ -4,10 +4,10 @@ import HotelList from '../pages/client/HotelList.jsx';
 import Login from '../pages/client/Login.jsx';
 import Register from '../pages/client/Register.jsx';
 import HotelDetail from '../components/HotelDetail.jsx';
-import HotelBoard from '../pages/admin/HotelBoard.jsx';
-import HotelEdit from '../pages/admin/HotelEdit.jsx';
-import HotelManage from '../pages/merchant/HotelManage.jsx';
-import HotelReview from '../pages/admin/HotelReview.jsx';
+import HotelBoard from '../pages/client/HotelBoard.jsx';
+import HotelEdit from '../pages/admin/merchant/HotelEdit.jsx';
+import HotelManage from '../pages/admin/manager/HotelManage.jsx';
+import HotelReview from '../pages/admin/merchant/HotelReview.jsx';
 import { ProtectedRoute } from '../components/ProtectedRoute.jsx';
 import App from '../App.jsx';
 

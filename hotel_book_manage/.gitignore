@@ -16,7 +16,7 @@ Thumbs.db
 *.sln
 *.sw?
 
-夹
+
 dist/
 dist-ssr/
 *.local
