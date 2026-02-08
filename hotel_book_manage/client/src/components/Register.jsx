@@ -1,21 +1,20 @@
 import React from 'react';
 import { Form, Input, Button, Select, message, Card } from 'antd';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const { Option } = Select;
 
 function Register() {
   const navigate = useNavigate();
   const { register } = useAuth();
-
-  const onFinish = (values) => {
+ 
+  const onFinish = async (values) => {
     if (values.password !== values.confirm) {
       message.error('两次输入的密码不一致');
       return;
     }
-
-    const res = register(values.username, values.password, values.role);
+    const res = await register(values.user_name, values.password, values.role);
     if (res.success) {
       message.success('注册成功，请登录');
       navigate('/login');
@@ -30,7 +29,7 @@ function Register() {
         <Form name="register" onFinish={onFinish} layout="vertical">
           <Form.Item
             label="用户名"
-            name="username"
+            name="user_name"
             rules={[{ required: true, message: '请输入用户名' }]}
           >
             <Input />
@@ -59,7 +58,7 @@ function Register() {
           >
             <Select placeholder="选择角色">
               <Option value="merchant">商户</Option>
-              <Option value="admin">管理员</Option>
+              <Option value="manager">管理员</Option>
             </Select>
           </Form.Item>
 

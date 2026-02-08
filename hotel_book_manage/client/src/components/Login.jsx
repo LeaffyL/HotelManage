@@ -1,7 +1,7 @@
 import React from 'react';
 import { Form, Input, Button, message, Card, Typography } from 'antd';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const { Text } = Typography;
 
@@ -9,13 +9,13 @@ function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  const onFinish = (values) => {
-    const res = login(values.username, values.password);
+  const onFinish = async (values) => {
+    const res = await login(values.user_name, values.password);
     if (res.success) {
       message.success('登录成功');
       const role = res.user?.role;
-      if (role === 'merchant') navigate('/merchant/manage');
-      else if (role === 'admin') navigate('/admin/review');
+      if (role === 'manager') navigate('/manage');
+      else if (role === 'merchant') navigate('/review');
       else navigate('/');
     } else {
       message.error(res.error || '登录失败');
@@ -28,7 +28,7 @@ function Login() {
         <Form name="login" onFinish={onFinish} layout="vertical">
           <Form.Item
             label="用户名"
-            name="username"
+            name="user_name"
             rules={[{ required: true, message: '请输入用户名' }]}
           >
             <Input />
