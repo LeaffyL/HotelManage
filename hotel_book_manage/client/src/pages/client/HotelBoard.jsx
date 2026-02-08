@@ -80,7 +80,7 @@ function HotelBoard() {
 
       <div className="w-150 bg-white p-6 rounded-2xl shadow-xl flex flex-col gap-5">
 
-      {/* 国内海外这一类标签的div */}
+      {/* 国内海外这一类标签的div
 
         <div className="border-b pb-3">
           <Space size={16}>
@@ -95,7 +95,7 @@ function HotelBoard() {
               </CheckableTag>
             ))}
           </Space>
-        </div>
+        </div> */}
 
             {/* 地址搜索栏定位的div */}
 

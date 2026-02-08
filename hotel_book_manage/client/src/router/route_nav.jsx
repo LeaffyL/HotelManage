@@ -16,7 +16,7 @@ const Router = createBrowserRouter([
     path: "/",
     element: <App />,
     children: [
-      { index: true, element: <Home /> },
+      { index: true, element: <HotelBoard /> },
       { path: "login", element: <Login /> },
       { path: "register", element: <Register /> },
       { path: "HotelList", element: <HotelList /> },
