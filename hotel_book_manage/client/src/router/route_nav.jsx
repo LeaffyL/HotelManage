@@ -24,7 +24,7 @@ const Router = createBrowserRouter([
       { path: "HotelBoard", element: <ProtectedRoute component={HotelBoard} requiredRole={'user'} /> },
       { path: "HotelEdit", element: <ProtectedRoute component={HotelEdit} requiredRole={'merchant'} /> },
       { path: "manage", element: <ProtectedRoute component={HotelManage} requiredRole={'merchant'} /> },
-      { path: "review", element: <ProtectedRoute component={HotelReview} requiredRole={'user'} /> },
+      { path: "review", element: <ProtectedRoute component={HotelReview} requiredRole={'manager'} /> },
       { path: "*", element: <HotelBoard />}
     ]
   }

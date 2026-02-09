@@ -14,8 +14,9 @@ function Login() {
     if (res.success) {
       message.success('登录成功');
       const role = res.user?.role;
-      if (role === 'manager') navigate('/manage');
-      else if (role === 'merchant') navigate('/review');
+      localStorage.setItem('user_token', res.token);
+      if (role === "merchant") {navigate('/manage');}
+      else if (role === "manager") {navigate('/review');}
       else navigate('/');
     } else {
       message.error(res.error || '登录失败');

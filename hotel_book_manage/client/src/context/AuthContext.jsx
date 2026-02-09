@@ -11,14 +11,14 @@ export const AuthProvider = ({ children }) => {
 
   // 组件挂载时，从 localStorage 恢复用户状态
   useEffect(() => {
-    const auth = localStorage.getItem("auth");
-    if (auth) {
+    const user = localStorage.getItem("user_token");
+    if (user) {
       try {
-        const userData = JSON.parse(auth);
+        const userData = JSON.parse(user);
         setUser(userData);
       } catch (error) {
         console.error("Failed to parse auth:", error);
-        localStorage.removeItem("auth");
+        localStorage.removeItem("user_token");
       }
     }
     setLoading(false);
@@ -31,9 +31,10 @@ export const AuthProvider = ({ children }) => {
         user_name,
         password
       });
-      return { success: res.success, message: res.message };
+      setUser(res.user);
+      return { success: res.success, message: res.message, user: res.user, token: res.token};
     } catch (error) {
-      console.error("注册失败，服务器内部出错：", error);
+      console.error("登录失败，服务器内部出错：", error);
       return {
         success: false,
         error: error.response?.data?.message || "服务器连接失败",
@@ -62,7 +63,7 @@ export const AuthProvider = ({ children }) => {
   // 登出函数
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("auth");
+    localStorage.removeItem("user_token");
   };
 
   return (

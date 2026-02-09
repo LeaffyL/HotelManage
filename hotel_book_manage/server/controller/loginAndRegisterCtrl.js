@@ -39,14 +39,14 @@ exports.login = async (req, res) => {
     ]);
     if (users.length === 0) {
       return res
-        .status(401)
+        .status(400)
         .json({ message: "错误，请检查输入的账号或密码是否正确" });
     }
     const user = users[0];
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res
-        .status(401)
+        .status(400)
         .json({ message: "错误，请检查输入的账号或密码是否正确" });
     }
 
@@ -59,10 +59,10 @@ exports.login = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "登录成功",
-      user: { id: user.id, user_name: user.user_name },
+      user: { id: user.id, user_name: user.user_name, role: user.role},
       token: token,
     });
-  } catch {
+  } catch(error) {
     console.error(error);
     res.status(500).json({
       message: "登录失败，服务器内部错误",
