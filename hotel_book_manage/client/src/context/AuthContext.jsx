@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
 
   // 组件挂载时，从 localStorage 恢复用户状态
   useEffect(() => {
-    const user = localStorage.getItem("user_token");
+    const user = localStorage.getItem("user");
     if (user) {
       try {
         const userData = JSON.parse(user);

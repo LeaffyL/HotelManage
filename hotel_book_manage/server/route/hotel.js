@@ -5,6 +5,6 @@ const verifyToken = require('../auth')
 const hotelListCtrl = require("../controller/hotelListCtrl")
 
 router.get('/list',hotelListCtrl.getHotelList)
-router.get('/:id',verifyToken,hotelListCtrl.getHotelById)
+router.get('/:id',hotelListCtrl.getHotelById)
 
 module.exports = router;

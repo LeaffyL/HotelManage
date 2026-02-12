@@ -1,4 +1,3 @@
-import React from 'react';
 import { Form, Input, Button, message, Card, Typography } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -15,8 +14,9 @@ function Login() {
       message.success('登录成功');
       const role = res.user?.role;
       localStorage.setItem('user_token', res.token);
-      if (role === "merchant") {navigate('/manage');}
-      else if (role === "manager") {navigate('/review');}
+      localStorage.setItem('user',JSON.stringify(res.user));
+      if (role === "merchant") {navigate('/review');}
+      else if (role === "manager") {navigate('/manage');}
       else navigate('/');
     } else {
       message.error(res.error || '登录失败');
