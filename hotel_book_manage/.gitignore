@@ -26,6 +26,7 @@ dist-ssr/
 .env.local
 .env.*
 
+upload_images
 
 logs
 *.log

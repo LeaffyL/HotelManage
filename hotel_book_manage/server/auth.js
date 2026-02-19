@@ -3,7 +3,6 @@ require('dotenv').config();
 const jwt_key = process.env.JWT_SECRET;
 
 const verifyToken = (req,res,next) => {
-    console.log("当前使用的密钥是:", jwt_key);
     const authHeader = req.headers['authorization'];
     const token = authHeader.split(' ')[1];
 
