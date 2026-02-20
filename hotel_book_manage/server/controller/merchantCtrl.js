@@ -45,7 +45,7 @@ exports.addhotel = async (req, res) => {
     const image_url =
       files && files.length > 0 ? `/upload_images/${files[0].filename}` : null;
 
-    const sqlHotel = `INSERT INTO hotels (hotel_name, star, rating, , merchant_id, image) VALUES (?, ?, ?, ?, ?, ?)`;
+    const sqlHotel = `INSERT INTO hotels (hotel_name, star, rating, location, merchant_id, image) VALUES (?, ?, ?, ?, ?, ?) `;
     const [hotelResult] = await conn.query(sqlHotel, [
       name,
       stars,
