@@ -165,7 +165,6 @@ function HotelReview() {
         formData.append("pics", file.originFileObj);
       }
     });
-
     try {
       if (isAddMode) {
         await merchantApi.addroom(formData);
@@ -207,7 +206,7 @@ function HotelReview() {
       title: "状态",
       dataIndex: "status",
       render: (s) => (
-        <Tag color="blue">{s === "online" ? "营业中" : "已下线"}</Tag>
+        <Tag color="blue">{s === "active" ? "营业中" : (s ===  "rejected" ? "已下线" : "审核中")}</Tag>
       ),
     },
     {

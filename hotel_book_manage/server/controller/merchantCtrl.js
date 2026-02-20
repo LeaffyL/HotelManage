@@ -5,7 +5,8 @@ const path = require("path");
 const deletePhysicalFile = (url) => {
   if (!url) return;
   try {
-    const filePath = path.join(__dirname, "../", url);
+    const relativePath = url.replace(/^\//, ''); 
+    const filePath = path.join(__dirname, "../", relativePath);
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }
@@ -102,12 +103,9 @@ exports.updatehotel = async (req, res) => {
       paramsHotel = [name, stars, rating, location, hotelId];
     }
     await conn.query(sqlHotel, paramsHotel);
-
     const incomingTagNames = tags ? tags.split(',').map(t => t.trim()).filter(t => t !== "") : [];
     const currentTagIds = [];
-
     for (const tagName of incomingTagNames) {
-
       await conn.query(
         `INSERT INTO hotel_tags (name) VALUES (?) ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id)`,
         [tagName]
@@ -214,7 +212,6 @@ exports.updateroom = async (req, res) => {
 
   try {
     await connection.beginTransaction();
-
     await connection.query(
       `UPDATE rooms SET room_name = ?, price = ? WHERE id = ?`,
       [roomName, price, roomId],

@@ -15,7 +15,23 @@ const storage = multer.diskStorage({
     );
   },
 });
-const upload_rgn = multer({storage: storage});
+const fileFilter = (req, file, cb) => {
+  const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+  
+  if (allowedMimeTypes.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    cb(new Error('不支持的文件类型！仅限 JPG, PNG, GIF, WEBP'), false);
+  }
+};
+const upload_rgn = multer({
+  storage: storage,
+  fileFilter: fileFilter,
+  limits: {
+    fileSize: 1024 * 1024 * 5,
+    files: 10
+  }
+});
 const merchant = require("../controller/merchantCtrl");
 
 router.post("/addhotel", verifyToken, upload_rgn.array('pics', 1), merchant.addhotel);
