@@ -18,7 +18,7 @@ export default function AddrssSelect({recieveAddress}){
         options= {options}
         fieldNames={{ label: 'name', value: 'code',children: 'children'}}
         onChange={onChange}
-        placeholder="?"
+        placeholder="请选择地区"
         changeOnSelect
         showSearch
         style={{width: '100%'}}

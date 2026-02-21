@@ -16,6 +16,7 @@
     "antd-mobile": "^5.42.3",
     "axios": "^1.13.5",
     "china-division": "^2.7.0",
+    "pinyin-pro": "^3.20.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-infinite-scroll-component": "^6.1.1",

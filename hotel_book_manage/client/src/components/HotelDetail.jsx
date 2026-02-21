@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useRef } from "react";
 import HotelDatePicker from "./datepicker";
 import RoomDetailDrawer from "./RoomDetailDrawer";
@@ -29,6 +29,7 @@ import { jsx } from "react/jsx-runtime";
 
 function HotelDetail({}) {
   const location = useLocation();
+  const navigate = useNavigate();
   const { hotelInfo, checkTime } = location.state;
   const [tagOfDetail1, setTags1] = useState([]);
   const [tagOfDetail2, setTags2] = useState([]);

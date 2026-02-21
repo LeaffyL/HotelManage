@@ -18,6 +18,7 @@ const { CheckableTag } = Tag;
 import InfiniteScroll from "react-infinite-scroll-component";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
+import { pinyin } from "pinyin-pro";
 
 const { Text } = Typography;
 
@@ -52,7 +53,7 @@ const generateHotels = (page, pageSize = 10) => {
     return {
       id: id,
       name: `上海${["半岛", "香格里拉", "喜来登", "安缦", "璞丽"][id % 5]}尊享酒店`,
-      star: 5,
+      star: Math.floor(Math.random() * 5) + 1,
       location: locationPool[id % locationPool.length],
       tags: tagPool.sort(() => 0.5 - Math.random()).slice(0, Math.floor(Math.random() * 3) + 2),
       rating: ratingPool[Math.floor(Math.random() * ratingPool.length)],
@@ -137,14 +138,51 @@ function HotelList() {
     loctionBrandHotel,
     quickTags,
     price,
+    stars: starsFromRoute,
   } = routeState || {};
 
   const nights =
     startAndEnd && startAndEnd.start && startAndEnd.end
       ? dayjs(startAndEnd.end).diff(dayjs(startAndEnd.start), "day")
       : 0;
-  const [lbh, setLbh] = useState(address || "");
+  const addressText = Array.isArray(address)
+    ? (address[0] || "")
+    : String(address ?? "").trim();
+  const displayAddress = addressText ? addressText : "全国";
+  const [lbh, setLbh] = useState(loctionBrandHotel || "");
+  const [tagsInitialized, setTagsInitialized] = useState(false);
+  useEffect(() => {
+    if (tagsInitialized) return;
+    if (Array.isArray(quickTags) && quickTags.length > 0) {
+      setTags(quickTags);
+    }
+    setTagsInitialized(true);
+  }, [quickTags, tagsInitialized]);
+  const [starFilter, setStarFilter] = useState(starsFromRoute || []);
+  const [priceFilter, setPriceFilter] = useState(price || "");
   const lbhChange = (e) => setLbh(e.target.value);
+  const starOptions = [1, 2, 3, 4, 5].map((s) => ({ label: `${s}星`, value: s }));
+  const budgetMax = priceFilter !== "" ? Number(priceFilter) : null;
+  const lbhKeyword = String(lbh ?? "").trim().toLowerCase();
+  const filteredData = data.filter((item) => {
+    if (tags.length && !tags.every((tag) => item.tags?.includes(tag))) return false;
+    if (starFilter.length && !starFilter.includes(item.star)) return false;
+    if (budgetMax !== null && !Number.isNaN(budgetMax) && item.price > budgetMax) return false;
+    if (lbhKeyword) {
+      const name = String(item.name ?? "");
+      const nameLower = name.toLowerCase();
+      const namePinyin = pinyin(name, { toneType: "none", type: "array" }).join("");
+      const nameInitials = pinyin(name, { toneType: "none", pattern: "initial", type: "array" }).join("");
+      if (
+        !nameLower.includes(lbhKeyword) &&
+        !namePinyin.includes(lbhKeyword) &&
+        !nameInitials.includes(lbhKeyword)
+      ) {
+        return false;
+      }
+    }
+    return true;
+  });
   return (
     <div
       style={{
@@ -158,10 +196,10 @@ function HotelList() {
       {(address || (startAndEnd && startAndEnd.start)) && (
         <div style={{ padding: '8px 12px' }}>
           <Text>
-            搜索：{address || ''} {" "}
+            地区：{displayAddress} {" "}
             {routeState && routeState.startAndEnd && routeState.startAndEnd.start ? `，日期：${routeState.startAndEnd.start} 至 ${routeState.startAndEnd.end}` : ''}
             {routeState && routeState.name ? `，关键字：${routeState.name}` : ''}
-            {routeState && routeState.price ? `，预算：${routeState.price}` : ''}
+            
           </Text>
         </div>
       )}
@@ -226,6 +264,7 @@ function HotelList() {
           style={{ flex: 1 }}
           placeholder="位置距离"
           options={[
+            { value: "0", label: "无限制" },
             { value: "1", label: "五百米之内" },
             { value: "2", label: "一公里之内" },
             { value: "3", label: "两公里之内" },
@@ -233,23 +272,21 @@ function HotelList() {
           ]}
         />
         <Select
-          style={{ flex: 1 }}
+          style={{ flex: 1.3 }}
           placeholder="星级"
-          options={[
-            { value: "3", label: "三星级/舒适" },
-            { value: "4", label: "四星级/高档" },
-            { value: "5", label: "五星级/豪华" },
-          ]}
+          mode="multiple"
+          allowClear
+          value={starFilter}
+          onChange={(values) => setStarFilter(values)}
+          options={starOptions}
         />
-        <Select
-          style={{ flex: 1 }}
-          placeholder="价格"
-          options={[
-            { value: "1", label: "两百元之内" },
-            { value: "2", label: "五百元之内" },
-            { value: "3", label: "七百元之内" },
-            { value: "4", label: "七百元以上" },
-          ]}
+        <Input
+          style={{ flex: 0.7 }}
+          type="number"
+          prefix="￥"
+          placeholder="预算上限"
+          value={priceFilter}
+          onChange={(e) => setPriceFilter(e.target.value)}
         />
       </Flex>
 
@@ -288,34 +325,44 @@ function HotelList() {
         id="scrollableDiv"
         style={{ flex: "1", overflow: "auto", padding: "0 12px" }}
       >
-        <InfiniteScroll
-          dataLength={data.length}
-          hasMore={hasmore}
-          next={loadHotelData}
-          loader={<Skeleton active avatar paragraph={{ rows: 2 }} />}
-          scrollableTarget="scrollableDiv"
-        >
-          <Flex vertical gap="middle">
-            {data.map((item) => (
-              <Link
-                key={item.id}
-                to="/HotelDetail"
-                state={{
-                  hotelInfo: item,
-                  checkTime: startAndEnd
-                }}
-                style={{
-                  textDecoration: "none",
-                  color: "inherit",
-                  display: "block",
-                  width: "100%",
-                }}
-              >
-                <HotelCard item={item} />
-              </Link>
-            ))}
-          </Flex>
-        </InfiniteScroll>
+        {filteredData.length === 0 ? (
+          <div style={{ padding: "24px 0", textAlign: "center" }}>
+            <Text type="secondary">
+              {lbhKeyword
+                ? `没有搜到名称为“${lbhKeyword}”的酒店`
+                : "没有符合条件的酒店"}
+            </Text>
+          </div>
+        ) : (
+          <InfiniteScroll
+            dataLength={data.length}
+            hasMore={hasmore}
+            next={loadHotelData}
+            loader={<Skeleton active avatar paragraph={{ rows: 2 }} />}
+            scrollableTarget="scrollableDiv"
+          >
+            <Flex vertical gap="middle">
+              {filteredData.map((item) => (
+                <Link
+                  key={item.id}
+                  to="/HotelDetail"
+                  state={{
+                    hotelInfo: item,
+                    checkTime: startAndEnd
+                  }}
+                  style={{
+                    textDecoration: "none",
+                    color: "inherit",
+                    display: "block",
+                    width: "100%",
+                  }}
+                >
+                  <HotelCard item={item} />
+                </Link>
+              ))}
+            </Flex>
+          </InfiniteScroll>
+        )}
       </div>
     </div>
   );

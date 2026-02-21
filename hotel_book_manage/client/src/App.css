@@ -40,3 +40,36 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Mobile proportional scaling helpers */
+@media (max-width: 420px) {
+  /* Use full-width card on small screens and increase internal sizes
+     instead of scaling down so controls remain usable */
+  .mobile-scale {
+    transform: none;
+    transform-origin: top center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-scale img {
+    max-height: 160px;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  /* Make controls slightly larger and more touch-friendly */
+  .mobile-scale .ant-btn,
+  .mobile-scale .ant-input,
+  .mobile-scale .ant-select-selector,
+  .mobile-scale .ant-card {
+    font-size: 1rem !important;
+    padding: 0.75rem !important;
+  }
+
+  /* Ensure primary button is sufficiently large */
+  .mobile-scale .ant-btn-primary {
+    padding: 0.75rem 1.25rem !important;
+    font-size: 1rem !important;
+  }
+}

@@ -27,11 +27,16 @@ function HotelBoard() {
   const [price, setPrice] = useState(""); //价格的查询参数输入
   const [quickTags, setQuickTags] = useState([]); //快捷标签
   const [startAndEnd, setDates] = useState({});
+  const [stars, setStars] = useState([]); // 星级多选
   const lbhChange = (e) => setLbh(e.target.value);
 
   const priceChange = (e) => setPrice(e.target.value);
 
-  const recieveAddress = (data) => setAddress(data);
+  const recieveAddress = (data) => {
+    // 提取级联选择的标签文本，保存为字符串方便路由传递
+    const text = data && data.labels ? data.labels.join(' ') : '';
+    setAddress(text);
+  };
 
   const passDate = (values) =>{
         setDates({
@@ -48,12 +53,17 @@ function HotelBoard() {
     setQuickTags(updatedQuickTags);
   };
 
+  const starOptions = [1, 2, 3, 4, 5].map((s) => ({
+    label: `${s}星`,
+    value: s,
+  }));
+
   return (
     //整个容器的div
-    <div className="flex flex-col items-center py-8 bg-gray-50 min-h-screen">
+    <div className="flex flex-col items-center py-8 bg-gray-50 min-h-screen px-4">
 
     {/* //开头的标题一行   */}
-      <div className="w-150 bg-white p-6 rounded-2xl shadow-xl flex flex-col gap-5">
+        <div className="w-full max-w-md bg-white p-6 rounded-2xl shadow-xl flex flex-col gap-5 mobile-scale">
         <Card>
           <div className="flex justify-between items-center w-full">
             <h1 className="m-0 text-lg font-bold">易宿酒店预订</h1>
@@ -66,7 +76,7 @@ function HotelBoard() {
 
       {/* 包裹了图片的div */}
 
-      <div className="mb-6">
+      <div className="w-full max-w-md mb-6">
         <Link to="Details/">
           <img
             className="rounded-xl shadow-lg"
@@ -78,8 +88,8 @@ function HotelBoard() {
 
     {/* 图片下面的一整个部分的<div> */}
 
-      <div className="w-150 bg-white p-6 rounded-2xl shadow-xl flex flex-col gap-5">
-
+      <div className="w-full max-w-md bg-white p-6 rounded-2xl shadow-xl flex flex-col gap-5 mobile-scale">
+      
       {/* 国内海外这一类标签的div
 
         <div className="border-b pb-3">
@@ -100,7 +110,7 @@ function HotelBoard() {
             {/* 地址搜索栏定位的div */}
 
         <div className="flex items-center gap-3">
-          <div className="w-35">
+          <div className="w-1/4 sm:w-35">
             <AddrssSelect recieveAddress={recieveAddress} />
           </div>
           <div className="flex-1">
@@ -111,6 +121,7 @@ function HotelBoard() {
               onChange={lbhChange}
               variant="filled"
               className="rounded-lg"
+              style={{ padding: '12px 14px' }}
             />
           </div>
           <div
@@ -141,11 +152,15 @@ function HotelBoard() {
 
           <Select
             placeholder="星级要求"
-            className="w-35"
-            style={{ height: "40px" }}
-            options={[
-                 
-            ]}
+            size="large"
+            className="flex-1"
+            mode="multiple"
+            allowClear
+            maxTagCount="responsive"
+            dropdownMatchSelectWidth={false}
+            value={stars}
+            onChange={(values) => setStars(values)}
+            options={starOptions}
           />
         </div>
 
@@ -174,18 +189,27 @@ function HotelBoard() {
           size="large"
           block
           className="h-12 text-lg font-bold rounded-lg mt-2"
-          onClick={() =>
-            {
-              console.log("最终提交数据:", {
+          onClick={() => {
+            console.log("最终提交数据:", {
               selectedTag,
               address,
               lbh,
               price,
-              quickTags
-            })
-            navigate("/HotelList", {state:{selectedTag: selectedTag, address: address, loctionBrandHotel: lbh, quickTags: quickTags,startAndEnd: startAndEnd}});
-          }
-          }
+              quickTags,
+              stars,
+            });
+            navigate("/HotelList", {
+              state: {
+                selectedTag: selectedTag,
+                address: address,
+                loctionBrandHotel: lbh,
+                quickTags: quickTags,
+                startAndEnd: startAndEnd,
+                stars: stars,
+                price: price,
+              },
+            });
+          }}
         >
           立即搜索
         </Button>
